@@ -1,9 +1,14 @@
-﻿namespace sample.api.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace sample.api.Models
 {
     public class Person
     {
-        public int Id { get; set; }
+        //[Column("id")]
+        public long Id { get; set; }
+        //[Column("name")]
         public required string Name { get; set; }
-        public decimal Price { get; set; }
+        //[Column("price")]
+        public long Price { get; set; }
     }
 }

@@ -12,7 +12,11 @@ namespace sample.api.Controllers
     {
 
         [HttpGet("persons")]
-        public async Task<ActionResult<IEnumerable<Person>>> GetPerson() => await context.people.AsNoTracking().ToListAsync();
+        public async Task<ActionResult<IEnumerable<Person>>> GetPerson()
+        {
+
+            return await context.people.AsNoTracking().ToListAsync();
+        }
 
         [HttpPost]
         public async Task<ActionResult<Person>> PostPerson(Person person)
