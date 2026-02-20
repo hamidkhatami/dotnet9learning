@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using sample.api.Data;
-
+using Npgsql;
 using Npgsql.EntityFrameworkCore.PostgreSQL;
+using sample.api.Data;
+using System.Data;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,11 +32,20 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
     options.UseSnakeCaseNamingConvention();
 });
+builder.Services.AddScoped<IDbConnection>(sp =>
+{
+    return new NpgsqlConnection(connectionString!);
+});
 
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 
 var app = builder.Build();
 

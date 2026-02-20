@@ -10,5 +10,6 @@ namespace sample.api.Models
         public required string Name { get; set; }
         //[Column("price")]
         public long Price { get; set; }
+        public List<Order> Orders { get; set; } = new();
     }
 }
